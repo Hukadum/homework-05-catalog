@@ -11,6 +11,7 @@ interface CatalogPageProps {
   onToggleFavorite: (product: Product) => void;
   searchQuery: string;
   onSearch: (query: string) => void;
+  resetKey: number;
 }
 
 export function CatalogPage({
@@ -21,6 +22,7 @@ export function CatalogPage({
   onToggleFavorite,
   searchQuery,
   onSearch,
+  resetKey,
 }: CatalogPageProps) {
   const filteredProducts = searchQuery
     ? products.filter((product) =>
@@ -31,7 +33,7 @@ export function CatalogPage({
   return (
     <section>
       <h1 className="mb-4 text-2xl font-bold text-slate-900">Каталог</h1>
-      <SearchForm key={searchQuery} onSearch={onSearch} />
+      <SearchForm key={resetKey} onSearch={onSearch} />
 
       <RequestState loading={loading} error={error} />
 

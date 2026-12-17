@@ -7,7 +7,7 @@ import { FavoritesPage } from './pages/FavoritesPage';
 import { ProductPage } from './pages/ProductPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-const API_URL = 'https://dummyjson.com' + '/products?limit=30';
+const API_URL = 'https://dummyjson.com/products?limit=30';
 
 export function App() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -15,6 +15,7 @@ export function App() {
   const [error, setError] = useState(false);
   const [favorites, setFavorites] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
     async function loadProducts() {
@@ -47,11 +48,16 @@ export function App() {
     });
   };
 
+  const handleResetSearch = () => {
+    setSearchQuery('');
+    setResetKey((prev) => prev + 1);
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
       <Navigation
         favoritesCount={favorites.length}
-        onResetSearch={() => setSearchQuery('')}
+        onResetSearch={handleResetSearch}
       />
       <main className="mx-auto max-w-5xl px-4 py-6">
         <Routes>
@@ -66,6 +72,7 @@ export function App() {
                 onToggleFavorite={handleToggleFavorite}
                 searchQuery={searchQuery}
                 onSearch={setSearchQuery}
+                resetKey={resetKey}
               />
             }
           />
